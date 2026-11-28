@@ -228,6 +228,7 @@ menu:category("Cheats", function(ga)
                         end)
                 end)
         end)
+	 -- ga:category("Faction Attitudes", function(gda) -- place completed Faction Attitudes category and everything below it here
         ga:category("World", function(gea)
                 gea:entry("Remove World Boundary", function(ctx) Ess.Easy.World.removeMapBoundary(); ctx:hint("BOUNDARY REMOVED") end)
         end)
