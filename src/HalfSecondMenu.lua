@@ -228,6 +228,7 @@ menu:category("Cheats", function(ga)
                         end)
                 end)
         end)
+		-- place completed ga:category("Faction Attitudes", function(gda) and everything below it here
 end)
 
 menu:category("Vehicles", function(aa)
