@@ -11,7 +11,6 @@ local menu = Ess.UI.Menu{ title = "Half-Second Menu", key = KEYVAL }
 
 local hsmenu_Invincibility = Ess.State("HS-Menu Invincibility", { isEnabled = false })
 local hsmenu_InfiniteAmmo = Ess.State("HS-Menu Infinite Ammo", { isEnabled = false })
-local hsmenu_InfiniteFuel = Ess.State("HS-Menu Infinite Fuel", { isEnabled = false })
 local playerHost = Ess.Player.character(0)
 local playerClient = Ess.Player.character(1)
 
