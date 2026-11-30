@@ -9,16 +9,14 @@ end
 
 local menu = Ess.UI.Menu{ title = "Half-Second Menu", key = KEYVAL }
 
-local hsmenu_Invincibility = Ess.State("HS-Menu Invincibility", { isEnabled = false })
-local hsmenu_InfiniteAmmo = Ess.State("HS-Menu Infinite Ammo", { isEnabled = false })
 local playerHost = Ess.Player.character(0)
 local playerClient = Ess.Player.character(1)
 
 menu:category("Cheats", function(ga)
         ga:category("Player", function(gaa)
-                -- var:switch("labelString", getterFunction(), setterFunction())
-                gaa:entry("Toggle Invincibility", function(ctx) hsmenu_Invincibility.isEnabled = not hsmenu_Invincibility.isEnabled Ess.Object.setInvincible(playerHost, hsmenu_Invincibility.isEnabled, "HS-Menu Invincibility"); ctx:hint("INVINCIBILITY: " .. (hsmenu_Invincibility.isEnabled and "ON" or "OFF")) end)
-                gaa:entry("Toggle Infinite Ammo", function(ctx) hsmenu_InfiniteAmmo.isEnabled = not hsmenu_InfiniteAmmo.isEnabled Ess.Human.setInfiniteAmmo(playerHost, hsmenu_InfiniteAmmo.isEnabled); ctx:hint("AMMO: " .. (hsmenu_InfiniteAmmo.isEnabled and "INFINITE" or "FINITE")) end)
+                gaa:switch("Invincibility is", function() return Ess.Object.invincible(playerHost) end, function(nv) Ess.Object.setInvincible(playerHost, nv, "HS-Menu Invincibility") end)
+                gaa:switch("Infinite Ammo is", function() return Ess.Human.getInfiniteAmmo(playerHost) end, function() Ess.Human.setInfiniteAmmo(playerHost, nil) end)
+                gaa:switch("Infinite Cash is", function() return Ess.Player.getInfiniteCash(playerHost) end, function() Ess.Player.setInfiniteCash(playerHost, nil) end)
                 gaa:switch("Infinite Fuel is", function() return Ess.Player.getInfiniteFuel(playerHost) end, function() Ess.Player.setInfiniteFuel(playerHost, nil) end)
         end)
         ga:category("Cash", function(gba)
