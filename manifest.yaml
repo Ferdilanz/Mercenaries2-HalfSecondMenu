@@ -3,9 +3,9 @@ format: 2
 shipment:
   name: hsmenu
   title: Half-Second Menu
-  version: 0.8.5
+  version: 1.0.0
   target: retail
-  authors: [Ferdilanz, Badga]
+  authors: [Ferdilanz]
   description: >-
     Ferdilanz Half-Second Menu (or HS-Menu for short) is a LuaMenu using the AustinKregel-modified implementation of the LoganW234 Lua-Bridge, along with Essentials Framework (Ess-Lib) to provide an internal, runtime, graphical menu with debug and cheat options. Ordnance Caller by Badga.
   license: AGPL-3.0
@@ -17,8 +17,8 @@ supersedes:
 
 load:
   requires:
-  - { shipment: lua-bridge, version: "^1.1.1" }
-  - { shipment: ess, version: "^0.7.0"}
+   - { shipment: lua-bridge, version: "^1.1.1" }
+#  - { shipment: ess, version: "^0.8.0"}
 
 contributions:
   - { kind: add_script, name: hsmenu, source: src/HalfSecondMenu.lua }
